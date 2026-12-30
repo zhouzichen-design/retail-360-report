@@ -1,25 +1,21 @@
 /* ==========================================================================
-   360° 门店市调报告 · 通用 Apple Liquid Glass 视觉规范
-   设计原则：场景即 UI（品牌当季官网主图全屏沉浸）+ 液态半透明毛玻璃 + 全设备极致自适应
+   360° 门店市调报告 · 通用 Apple Liquid Glass 极简视觉层级
+   去噪减负：清晰主次层级（主视觉/地点天气 → 品牌描述 → 整体色仓 → 实物图矩阵）
    ========================================================================== */
 
 :root {
   --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
-  --glass-bg: rgba(20, 22, 27, 0.42);
-  --glass-bg-soft: rgba(255, 255, 255, 0.10);
-  --glass-bg-strong: rgba(16, 18, 23, 0.62);
+  --glass-bg: rgba(20, 22, 28, 0.34);
   --glass-border: rgba(255, 255, 255, 0.22);
-  --glass-border-strong: rgba(255, 255, 255, 0.36);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.34), 0 4px 16px rgba(0, 0, 0, 0.18);
+  --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
   --text-primary: rgba(255, 255, 255, 0.96);
   --text-secondary: rgba(255, 255, 255, 0.72);
-  --text-tertiary: rgba(255, 255, 255, 0.50);
-  --radius-xl: 32px;
-  --radius-lg: 24px;
-  --radius-md: 18px;
+  --text-tertiary: rgba(255, 255, 255, 0.48);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
   --radius-pill: 999px;
-  --accent-glow: rgba(255, 255, 255, 0.85);
 }
 
 *, *::before, *::after {
@@ -39,19 +35,19 @@ body {
   min-height: 100dvh;
   font-family: var(--font-apple);
   color: var(--text-primary);
-  background-color: #0d0f13;
+  background-color: #0b0d12;
   overflow-x: hidden;
   line-height: 1.55;
-  padding-bottom: max(56px, env(safe-area-inset-bottom));
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
 }
 
-/* ---------------- 场景即 UI：品牌当季官网主图沉浸背景 ---------------- */
+/* ---------------- 场景即 UI ---------------- */
 .scene-backdrop {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  background: #0d0f13;
+  background: #0b0d12;
 }
 
 .scene-backdrop img {
@@ -61,18 +57,6 @@ body {
   object-position: center 22%;
   transform: scale(1.04);
   filter: saturate(1.06) brightness(0.76);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 电影景深遮罩：上方留出主图呼吸感，下方自然柔焦托起玻璃 UI */
-.scene-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(12, 14, 18, 0.08) 0%, rgba(12, 14, 18, 0.44) 58%, rgba(10, 12, 16, 0.72) 100%),
-    linear-gradient(180deg, rgba(10, 12, 16, 0.28) 0%, rgba(10, 12, 16, 0.12) 28%, rgba(10, 12, 16, 0.50) 72%, rgba(8, 10, 14, 0.80) 100%);
-  pointer-events: none;
 }
 
 #report-particles {
@@ -82,14 +66,24 @@ body {
   height: 100%;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.52;
 }
 
-/* 滚动揭幕动效 */
+.scene-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(12, 14, 18, 0.08) 0%, rgba(12, 14, 18, 0.44) 58%, rgba(10, 12, 16, 0.74) 100%),
+    linear-gradient(180deg, rgba(10, 12, 16, 0.26) 0%, rgba(10, 12, 16, 0.12) 28%, rgba(10, 12, 16, 0.52) 72%, rgba(8, 10, 14, 0.82) 100%);
+  pointer-events: none;
+}
+
+/* 滚动揭幕 */
 .reveal-item {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-item.in-view {
   opacity: 1;
@@ -99,19 +93,18 @@ body {
 /* ---------------- 主容器 ---------------- */
 .report-shell {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) clamp(14px, 3vw, 36px) 48px;
+  padding: max(18px, env(safe-area-inset-top)) clamp(14px, 3vw, 36px) 36px;
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2.2vw, 24px);
+  gap: clamp(18px, 2.4vw, 26px);
 }
 
-/* ---------------- 玻璃基类 ---------------- */
 .glass-panel {
-  background: rgba(20, 22, 28, 0.36);
-  backdrop-filter: blur(44px) saturate(195%);
-  -webkit-backdrop-filter: blur(44px) saturate(195%);
+  background: var(--glass-bg);
+  backdrop-filter: blur(42px) saturate(190%);
+  -webkit-backdrop-filter: blur(42px) saturate(190%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
@@ -121,12 +114,11 @@ body {
   max-width: 100%;
 }
 
-/* 顶部极细液态玻璃漫反射高光弧 */
 .glass-panel::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 32%, transparent 62%);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 62%);
   pointer-events: none;
   z-index: 0;
 }
@@ -136,35 +128,28 @@ body {
   z-index: 1;
 }
 
-/* ---------------- 顶部导航栏（右上角永久固定品牌 Logo） ---------------- */
+/* ---------------- 极简顶栏（左返回，右上角永久固定品牌 Logo） ---------------- */
 .top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 18px 12px 20px;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(18, 20, 26, 0.48);
+  background: rgba(16, 18, 24, 0.48);
   backdrop-filter: blur(36px) saturate(190%);
   -webkit-backdrop-filter: blur(36px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 12px 32px rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 28px rgba(0, 0, 0, 0.24);
   position: sticky;
   top: max(12px, env(safe-area-inset-top));
   z-index: 40;
 }
 
-.top-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
 .back-index-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.10);
@@ -173,41 +158,27 @@ body {
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.02em;
   white-space: nowrap;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .back-index-btn:hover {
   background: rgba(255, 255, 255, 0.20);
-  transform: translateY(-0.5px);
 }
 
-.report-series-pill {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* 右上角固定品牌 Logo 区域（未来通用规范） */
 .brand-logo-anchor {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
   flex-shrink: 0;
-  padding: 4px 8px;
+  padding: 2px 6px;
 }
 
 .brand-logo-anchor img {
-  height: 26px;
+  height: 24px;
   width: auto;
-  max-width: 170px;
+  max-width: 165px;
   object-fit: contain;
   display: block;
 }
@@ -217,30 +188,30 @@ body {
 }
 
 .brand-logo-sub {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.80);
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.78);
   text-transform: uppercase;
-  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  border-left: 1px solid rgba(255, 255, 255, 0.26);
   padding-left: 10px;
   white-space: nowrap;
 }
 
-/* ---------------- 电影感 Hero 视窗区（呼应参考图“视窗+卡片融合”） ---------------- */
+/* ---------------- 首屏双栏：清透主视觉 + 精炼品牌档案 ---------------- */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.92fr);
   gap: clamp(16px, 2.2vw, 24px);
   align-items: stretch;
 }
 
 .hero-visual-panel {
-  padding: clamp(20px, 2.6vw, 32px);
+  padding: clamp(18px, 2.2vw, 26px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .hero-stage-frame {
@@ -249,7 +220,7 @@ body {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
 }
 
@@ -257,14 +228,14 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 24%;
   display: block;
 }
 
 .hero-stage-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.04) 45%, rgba(0, 0, 0, 0.62) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.02) 48%, rgba(0, 0, 0, 0.64) 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -279,47 +250,32 @@ body {
 }
 
 .season-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(16, 18, 24, 0.44);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.82);
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-.season-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
-}
-
-/* 隐藏式原视频小按钮（克制、低调但触手可及） */
+/* 隐藏式极简原片小按钮（全页唯一一处，不重复干扰） */
 .secret-video-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px 5px 8px;
+  padding: 5px 11px 5px 7px;
   border-radius: var(--radius-pill);
-  background: rgba(18, 20, 26, 0.36);
+  background: rgba(16, 18, 24, 0.40);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  color: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.82);
   font-family: var(--font-apple);
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  opacity: 0.72;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.78;
 }
 
 .secret-video-btn:hover,
@@ -327,7 +283,7 @@ body {
   opacity: 1;
   color: #fff;
   background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.48);
   transform: scale(1.03);
   outline: none;
 }
@@ -336,7 +292,7 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -344,159 +300,72 @@ body {
 
 .stage-title-block h1 {
   margin: 0;
-  font-size: clamp(26px, 3.6vw, 42px);
-  font-weight: 600;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.08;
   color: #fff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
 }
 
-.stage-subtitle {
-  margin: 6px 0 0;
-  font-size: clamp(13px, 1.3vw, 15px);
-  color: rgba(255, 255, 255, 0.82);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
-
-/* 定位、当地天气与品牌胶囊按钮组（参考图 1 + 图 2 + 图 3 液态玻璃组件） */
+/* 地点 × 当地天气 × 日期：清爽二格玻璃组件（参考图 1） */
 .context-capsule {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .ctx-tile {
-  border-radius: 22px;
-  padding: 14px 13px;
+  border-radius: 20px;
+  padding: 13px 16px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 5px;
-  position: relative;
-  overflow: hidden;
+  gap: 14px;
   min-width: 0;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.ctx-tile:hover {
-  transform: translateY(-2px);
-}
-
-/* 图 1 上格风格：柔和磨砂 + 发光圆球地点按钮 */
 .ctx-tile.loc-tile {
-  background: rgba(24, 26, 33, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background: rgba(22, 24, 31, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .ctx-glow-orb {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #ffffff 0%, rgba(255, 240, 232, 0.92) 55%, rgba(255, 224, 210, 0.32) 100%);
-  box-shadow: 0 0 18px rgba(255, 236, 220, 0.62), 0 0 0 6px rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  background: radial-gradient(circle at 38% 35%, #ffffff 0%, rgba(255, 240, 232, 0.92) 56%, rgba(255, 224, 210, 0.32) 100%);
+  box-shadow: 0 0 18px rgba(255, 236, 220, 0.58), 0 0 0 5px rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #1c2028;
-  margin-bottom: 3px;
 }
 
-/* 图 1 下格风格：透明清晰透镜天气按钮 */
 .ctx-tile.weather-tile {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(14, 16, 22, 0.26) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 16, 22, 0.26) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  justify-content: space-between;
 }
 
 .ctx-temp-big {
   font-size: 24px;
   font-weight: 300;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1;
   color: #fff;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* 图 2 风格：品牌巡店状态胶囊按钮 */
-.ctx-tile.status-tile {
-  background: rgba(16, 18, 24, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  justify-content: space-between;
-  padding: 10px 11px;
-  gap: 8px;
-}
-
-.status-pill-head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 5px 10px 5px 6px;
-  border-radius: 999px;
-  background: rgba(8, 10, 14, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.86);
-  font-variant-numeric: tabular-nums;
-}
-
-.status-mini-icon {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.status-switch-row {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.status-glow-btn {
-  border: none;
-  border-radius: 9px;
-  padding: 5px 6px;
-  background: linear-gradient(135deg, rgba(255, 232, 236, 0.94), rgba(255, 212, 224, 0.82));
-  box-shadow: 0 0 14px rgba(255, 214, 226, 0.48);
-  color: #16181f;
-  font-family: var(--font-apple);
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.status-glow-btn:hover {
-  transform: scale(1.03);
-}
-
-.status-muted-tag {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.62);
-  font-variant-numeric: tabular-nums;
+.ctx-meta {
+  min-width: 0;
 }
 
 .ctx-value {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -504,116 +373,116 @@ body {
 }
 
 .ctx-sub {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text-secondary);
+  margin-top: 2px;
   line-height: 1.32;
 }
 
-/* ---------------- 右侧：品牌描述与巡店档案卡 ---------------- */
+/* ---------------- 右栏：减负后的品牌描述（呼吸感优先） ---------------- */
 .brand-dossier-panel {
-  padding: clamp(20px, 2.6vw, 30px);
+  padding: clamp(22px, 2.8vw, 32px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 20px;
 }
 
 .section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
 .dossier-title {
-  margin: 6px 0 0;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  margin: 8px 0 0;
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
   color: var(--text-primary);
 }
 
 .dossier-desc {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-size: 14px;
-  line-height: 1.72;
-  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.80);
 }
 
 .dossier-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .glass-chip {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.dossier-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+.dossier-foot-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.metric-box {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
+.key-stats-strip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.metric-k {
+.stat-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-k {
   font-size: 11px;
   color: var(--text-tertiary);
-  letter-spacing: 0.03em;
 }
 
-.metric-v {
-  margin-top: 4px;
-  font-size: 15px;
-  font-weight: 600;
+.stat-v {
+  font-size: 16px;
+  font-weight: 500;
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
 
 .weather-insight-box {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
   padding: 13px 15px;
-  font-size: 12.8px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 13px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.84);
 }
 
-.weather-insight-box strong {
-  color: #fff;
-  font-weight: 600;
-}
-
-/* ---------------- 整体色仓面板（呼应参考图发光刻度尺交互） ---------------- */
+/* ---------------- 整体色仓面板 ---------------- */
 .palette-panel {
   padding: clamp(20px, 2.6vw, 30px);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .panel-head {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -621,87 +490,75 @@ body {
 
 .panel-head h2 {
   margin: 4px 0 0;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 600;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
 .panel-note {
   font-size: 13px;
   color: var(--text-secondary);
-  max-width: 560px;
 }
 
-/* 液态色仓连续光谱条 */
 .spectrum-bar-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .spectrum-bar {
-  height: 16px;
+  height: 14px;
   width: 100%;
   border-radius: var(--radius-pill);
   overflow: hidden;
   display: flex;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.30);
 }
 
 .spectrum-seg {
   height: 100%;
-  transition: filter 0.25s ease, transform 0.25s ease;
   cursor: pointer;
-  position: relative;
+  transition: filter 0.22s ease;
 }
+.spectrum-seg:hover { filter: brightness(1.16); }
 
-.spectrum-seg:hover {
-  filter: brightness(1.15);
-}
-
-/* 参考图风格：极简发光竖线刻度尺 */
 .ruler-ticks {
   display: grid;
   grid-template-columns: repeat(21, 1fr);
   align-items: end;
-  height: 18px;
-  padding: 0 2px;
-  opacity: 0.72;
+  height: 14px;
+  opacity: 0.65;
 }
-
 .ruler-tick {
   width: 1px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.32);
+  height: 6px;
+  background: rgba(255, 255, 255, 0.30);
   margin: 0 auto;
-  border-radius: 1px;
 }
-
 .ruler-tick.major {
-  height: 15px;
+  height: 12px;
   width: 1.5px;
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
 }
 
-/* 5 个交互色仓胶囊卡 */
 .swatch-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .swatch-card {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 12px 13px;
+  padding: 11px 13px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   text-align: left;
   color: inherit;
   font-family: var(--font-apple);
@@ -709,33 +566,30 @@ body {
 }
 
 .swatch-card:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
   transform: translateY(-2px);
 }
 
 .swatch-card.active {
   background: rgba(255, 255, 255, 0.20);
-  border-color: rgba(255, 255, 255, 0.65);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 10px 26px rgba(0, 0, 0, 0.26);
+  border-color: rgba(255, 255, 255, 0.64);
 }
 
 .swatch-orb {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   flex-shrink: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.32);
 }
 
-.swatch-info {
-  min-width: 0;
-}
+.swatch-info { min-width: 0; }
 
 .swatch-name {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
@@ -745,7 +599,7 @@ body {
 .swatch-code {
   margin-top: 2px;
   font-size: 11.5px;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
@@ -753,27 +607,17 @@ body {
 }
 
 .swatch-pct {
-  color: #fff;
+  color: rgba(255, 255, 255, 0.94);
   font-weight: 600;
 }
 
 .palette-summary-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 13px;
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
-.palette-summary-line strong {
-  color: #fff;
-}
-
-/* ---------------- 完整款式实物图矩阵 ---------------- */
+/* ---------------- 完整款式实物图矩阵（视觉主角化） ---------------- */
 .garments-panel {
   padding: clamp(20px, 2.6vw, 30px);
   display: flex;
@@ -784,28 +628,26 @@ body {
 .filter-pills {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .filter-pill {
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text-secondary);
   font-family: var(--font-apple);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
 }
-
 .filter-pill:hover {
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
 }
-
 .filter-pill.active {
   background: rgba(255, 255, 255, 0.92);
   color: #111318;
@@ -821,35 +663,32 @@ body {
 
 .garment-card {
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, opacity 0.28s ease;
+  min-width: 0;
 }
 
 .garment-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.42);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.44);
 }
-
 .garment-card.dimmed {
-  opacity: 0.26;
+  opacity: 0.22;
   transform: scale(0.97);
 }
-
 .garment-card.hidden-item {
   display: none;
 }
 
-/* 亮雾玻璃展台：让去白底透明实物图色彩零偏色、高级悬浮 */
 .garment-stage {
   position: relative;
-  aspect-ratio: 1 / 1.05;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.94) 0%, rgba(240, 242, 246, 0.84) 100%);
+  aspect-ratio: 1 / 1.06;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(242, 244, 248, 0.86) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -873,57 +712,29 @@ body {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: rgba(18, 20, 26, 0.66);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #fff;
   font-size: 11px;
   font-weight: 600;
+  color: rgba(18, 20, 26, 0.48);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-
-.garment-cat-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.86);
-  color: #1c1f26;
-  font-size: 10.5px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .garment-body {
-  padding: 13px 14px 15px;
+  padding: 13px 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   flex: 1;
+  justify-content: space-between;
 }
 
 .garment-name {
   font-size: 13.5px;
-  font-weight: 600;
-  color: #fff;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
   line-height: 1.38;
 }
 
-.garment-note {
-  font-size: 12px;
-  color: var(--text-secondary);
-  line-height: 1.48;
-  flex: 1;
-}
-
 .garment-foot {
-  margin-top: 6px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -936,56 +747,27 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.86);
-  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .color-dot {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   flex-shrink: 0;
 }
 
-/* ---------------- 页脚 ---------------- */
+/* ---------------- 极简底注 ---------------- */
 .report-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 14px 22px;
-  border-radius: var(--radius-pill);
-  background: rgba(16, 18, 24, 0.42);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 12px;
+  text-align: center;
+  font-size: 11.5px;
   color: var(--text-tertiary);
+  padding: 4px 0 8px;
+  letter-spacing: 0.04em;
 }
 
-.footer-video-link {
-  background: none;
-  border: none;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  color: rgba(255, 255, 255, 0.55);
-  font-family: var(--font-apple);
-  font-size: 12px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.footer-video-link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.10);
-}
-
-/* ---------------- visionOS 毛玻璃影院弹窗（原视频 + 实物图放大灯箱） ---------------- */
+/* ---------------- 弹窗（原视频 + 高清灯箱） ---------------- */
 .glass-modal {
   position: fixed;
   inset: 0;
@@ -994,12 +776,12 @@ body {
   align-items: center;
   justify-content: center;
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-  background: rgba(6, 8, 12, 0.72);
+  background: rgba(6, 8, 12, 0.74);
   backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.26s ease;
+  transition: opacity 0.25s ease;
 }
 
 .glass-modal.open {
@@ -1009,12 +791,12 @@ body {
 
 .modal-card {
   position: relative;
-  background: rgba(22, 24, 30, 0.78);
+  background: rgba(22, 24, 30, 0.80);
   backdrop-filter: blur(44px) saturate(185%);
   -webkit-backdrop-filter: blur(44px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 28px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 32px 84px rgba(0, 0, 0, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 32px 84px rgba(0, 0, 0, 0.56);
   overflow: hidden;
   transform: scale(0.95) translateY(8px);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1036,7 +818,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 13px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -1047,29 +829,24 @@ body {
 }
 
 .modal-sub {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-tertiary);
 }
 
 .modal-close {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.10);
   color: #fff;
-  font-size: 16px;
-  line-height: 1;
+  font-size: 14px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease;
 }
-
-.modal-close:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
+.modal-close:hover { background: rgba(255, 255, 255, 0.22); }
 
 .video-wrap {
   background: #000;
@@ -1078,7 +855,6 @@ body {
   justify-content: center;
   max-height: 76dvh;
 }
-
 .video-wrap video {
   width: 100%;
   max-height: 76dvh;
@@ -1086,12 +862,11 @@ body {
   object-fit: contain;
 }
 
-/* 款式灯箱弹窗 */
 .lightbox-card {
-  width: min(760px, 94vw);
+  width: min(740px, 94vw);
   max-height: 90dvh;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
 }
 
 .lightbox-visual {
@@ -1120,7 +895,6 @@ body {
 
 .lightbox-nav {
   display: flex;
-  align-items: center;
   gap: 10px;
 }
 
@@ -1128,182 +902,53 @@ body {
   flex: 1;
   padding: 10px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.10);
   color: #fff;
   font-family: var(--font-apple);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s ease;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ---------------- 全设备自适应 ---------------- */
+@media (max-width: 1060px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .garment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.lb-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-/* ---------------- 全设备自适应断点 ---------------- */
-@media (max-width: 1080px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .garment-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .swatch-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
+@media (max-width: 720px) {
   .report-shell {
-    padding: max(12px, env(safe-area-inset-top)) 12px 36px;
+    padding: max(12px, env(safe-area-inset-top)) 12px 28px;
     gap: 14px;
   }
-  .glass-panel {
-    border-radius: 24px;
-  }
-  .top-bar {
-    padding: 9px 12px;
-    border-radius: 20px;
-    gap: 8px;
-  }
-  .back-index-btn {
-    padding: 5px 10px;
-    font-size: 12px;
-  }
-  .report-series-pill {
-    display: none;
-  }
-  .brand-logo-sub {
-    display: none;
-  }
-  .brand-logo-anchor {
-    padding: 2px 4px;
-  }
-  .brand-logo-anchor img {
-    height: 20px;
-    max-width: 128px;
-  }
+  .glass-panel { border-radius: 24px; }
+  .top-bar { padding: 8px 12px; border-radius: 20px; }
+  .brand-logo-sub { display: none; }
+  .brand-logo-anchor img { height: 20px; max-width: 126px; }
   .hero-visual-panel,
   .brand-dossier-panel,
   .palette-panel,
-  .garments-panel {
-    padding: 16px;
-  }
-  .hero-stage-frame {
-    aspect-ratio: 4 / 3;
-    border-radius: 18px;
-  }
-  .stage-title-block h1 {
-    font-size: 24px;
-  }
-  .stage-subtitle {
-    font-size: 12.5px;
-  }
-  .context-capsule {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .ctx-tile.status-tile {
-    grid-column: 1 / -1;
-  }
-  .dossier-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .metric-box {
-    padding: 10px 11px;
-    min-width: 0;
-  }
-  .metric-v {
-    font-size: 13.5px;
-    word-break: break-word;
-  }
-  .swatch-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .swatch-card {
-    padding: 10px;
-    gap: 9px;
-  }
-  .swatch-orb {
-    width: 26px;
-    height: 26px;
-  }
-  .swatch-name {
-    font-size: 12px;
-  }
-  .swatch-code {
-    font-size: 10.5px;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .garment-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .garment-card {
-    border-radius: 18px;
-    min-width: 0;
-  }
-  .garment-stage {
-    padding: 8px;
-  }
-  .garment-num,
-  .garment-cat-badge {
-    font-size: 10px;
-    padding: 2px 7px;
-  }
-  .garment-body {
-    padding: 10px 10px 12px;
-  }
-  .garment-name {
-    font-size: 12.5px;
-  }
-  .garment-note {
-    font-size: 11px;
-  }
-  .garment-foot {
-    font-size: 10.5px;
-  }
-  .lightbox-card {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
-  .lightbox-visual {
-    min-height: 220px;
-    padding: 16px;
-  }
-  .lightbox-visual img {
-    max-height: 36dvh;
-  }
-  .lightbox-info {
-    padding: 16px;
-  }
-  .report-footer {
-    border-radius: 18px;
-    padding: 12px 14px;
-    font-size: 11.5px;
-  }
-}
-
-@media (max-width: 380px) {
-  .swatch-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 打印 / 导出 PDF 优雅适配 */
-@media print {
-  .secret-video-btn, .back-index-btn, .footer-video-link, .filter-pills {
-    display: none !important;
-  }
-  .top-bar {
-    position: static;
-  }
-  .garment-card {
-    break-inside: avoid;
-  }
+  .garments-panel { padding: 16px; }
+  .hero-stage-frame { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .stage-title-block h1 { font-size: 25px; }
+  .context-capsule { grid-template-columns: 1fr; gap: 8px; }
+  .ctx-tile { padding: 12px 14px; }
+  .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .swatch-card { padding: 10px; gap: 9px; }
+  .swatch-orb { width: 24px; height: 24px; }
+  .swatch-name { font-size: 12px; }
+  .swatch-code { font-size: 10.5px; }
+  .garment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .garment-card { border-radius: 18px; }
+  .garment-stage { padding: 8px; }
+  .garment-body { padding: 10px 11px 12px; }
+  .garment-name { font-size: 12.5px; }
+  .garment-foot { font-size: 10.5px; }
+  .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; }
+  .lightbox-visual { min-height: 220px; padding: 16px; }
+  .lightbox-visual img { max-height: 36dvh; }
+  .lightbox-info { padding: 16px; }
 }
