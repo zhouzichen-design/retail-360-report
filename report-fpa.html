@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FPA · 360° 门店市调报告｜上海万象城（闵行）</title>
+  <link rel="stylesheet" href="./assets/report.css" />
+</head>
+<body>
+  <div id="report-app"></div>
+  <script>
+    window.REPORT_DATA = {
+      brand: {
+        name: "FPA",
+        displayName: "FPA · Future Pattern Archive",
+        tagline: "未来模式档案 · 复古未来主义与高蓬轻量化城市机能",
+        positioningTitle: "先锋城市机能 × 高蓬羽绒实验 × 极简未来美学",
+        description:
+          "中国新锐先锋运动机能品牌（Future Pattern Archive），以标志性三角排列「f/pa」几何符号著称。上海万象城（闵行）门店以暖黄水磨石地面搭配极简不锈钢弧形陈列架，聚焦 800FP–1000FP 高蓬轻量羽绒、哑光防风棉服与立体多袋机能长裤，在克制暗黑架构中注入冰雾浅蓝与光泽深酒紫等视觉情绪色。",
+        tags: ["未来机能", "高蓬轻量羽绒", "三角几何标", "复古未来感", "都市户外"]
+      },
+      logo: {
+        src: "./assets/logos/fpa.png",
+        invertWhite: true,
+        subText: "FUTURE PATTERN ARCHIVE"
+      },
+      heroImage: "./assets/heroes/fpa.jpg",
+      videoSrc: "./assets/videos/fpa.mp4",
+      seasonTag: "WINTER 2026 · 官网当季主视觉",
+      meta: {
+        location: "上海万象城（闵行）",
+        address: "闵行 · 吴中路 1599 号",
+        date: "2026-12-26",
+        dateShort: "2026.12.26",
+        weekday: "周六",
+        weatherTemp: "-3°C ~ 3°C",
+        weatherCond: "晴转多云",
+        weatherDetail: "西北风 5 级 · 低温黄色预警"
+      },
+      metrics: [
+        { label: "实采店内陈列款", value: "8 款" },
+        { label: "核心主力品类", value: "羽绒外套 · 机能棉服 · 工装裤" },
+        { label: "色盘基调", value: "暗黑酒紫 × 冰雾浅蓝" },
+        { label: "主力价格带", value: "¥890 – ¥2,980" }
+      ],
+      weatherInsight:
+        "面对 -3°C 低温黄色预警，FPA 全场超过 75% 陈列面积集中于高立领面包羽绒、过膝大围领菱格羽绒及连帽防风棉服，轻量化高充绒结构精准匹配年轻都市客群的极寒通勤诉求。",
+      palette: [
+        { name: "曜石深黑", hex: "#262427", pct: 35.8 },
+        { name: "深麻炭灰", hex: "#4E444B", pct: 22.0 },
+        { name: "暗酒紫咖", hex: "#78656B", pct: 16.8 },
+        { name: "冰雾浅蓝", hex: "#B4CBE4", pct: 16.1 },
+        { name: "灰雾天蓝", hex: "#95ACC7", pct: 9.4 }
+      ],
+      paletteSummary:
+        "以曜石黑与深麻炭灰构筑 57.8% 沉稳机能底盘，用光泽暗酒紫与清冷冰雾蓝形成强烈材质与冷暖对撞；店内侧架另局部点缀高饱和树莓玫红提振远距进店视觉。",
+      garments: [
+        {
+          code: "01",
+          name: "冰雾蓝立领轻量化短款面包羽绒服",
+          category: "羽绒外套",
+          note: "高立领防风领口与饱满横格充绒，随款配置同色便携收纳袋，主打轻暖高明度视觉。",
+          image: "./assets/garments/fpa/01.webp",
+          colorName: "冰雾浅蓝",
+          hex: "#A4BEDD",
+          colorGroup: 3
+        },
+        {
+          code: "02",
+          name: "曜石黑微光尼龙立领羽绒夹克",
+          category: "羽绒外套",
+          note: "防钻绒细密微光尼龙壳面与利落短款剪裁，经典实穿的核心走量立领羽绒。",
+          image: "./assets/garments/fpa/02.webp",
+          colorName: "曜石深黑",
+          hex: "#313034",
+          colorGroup: 0
+        },
+        {
+          code: "03",
+          name: "亮面深酒紫菱格压线大围领长羽绒服",
+          category: "核心长羽绒",
+          note: "建筑感不对称斜菱格衍缝与夸张包裹围领，丝光紫褐面料呈现极高设计溢价感。",
+          image: "./assets/garments/fpa/03.webp",
+          colorName: "暗酒紫",
+          hex: "#684250",
+          colorGroup: 2
+        },
+        {
+          code: "04",
+          name: "浅天蓝宽绗缝短款立领羽绒服",
+          category: "羽绒外套",
+          note: "加宽横幅羽绒仓搭配微收下摆，短宽黄金比例兼顾防风保暖与年轻街头利落感。",
+          image: "./assets/garments/fpa/04.webp",
+          colorName: "灰雾天蓝",
+          hex: "#AFC8DE",
+          colorGroup: 4
+        },
+        {
+          code: "05",
+          name: "深麻灰皱感肌理立领拉链外套",
+          category: "机能外套",
+          note: "独特立体褶皱肌理防风面料与隐藏式门襟，弱化户外硬壳感，更贴近先锋时装化表达。",
+          image: "./assets/garments/fpa/05.webp",
+          colorName: "深麻炭灰",
+          hex: "#414048",
+          colorGroup: 1
+        },
+        {
+          code: "06",
+          name: "哑光黑极简连帽防风棉服",
+          category: "机能外套",
+          note: "极简无明线哑光科技壳面配立挺连帽结构，防风防泼水，适合寒风通勤高频穿着。",
+          image: "./assets/garments/fpa/06.webp",
+          colorName: "哑光深黑",
+          hex: "#202022",
+          colorGroup: 0
+        },
+        {
+          code: "07",
+          name: "灰咖色立体侧拉链多袋机能工装长裤",
+          category: "机能下装",
+          note: "宽直筒落地廓形结合双侧大容量立体拉链袋与膝部分割剪裁，与羽绒短外套形成经典配比。",
+          image: "./assets/garments/fpa/07.webp",
+          colorName: "暖灰咖",
+          hex: "#6F6261",
+          colorGroup: 2
+        },
+        {
+          code: "08",
+          name: "炭黑插肩袖连帽防寒棉服外套",
+          category: "机能外套",
+          note: "插肩袖放松肩线减少冬季内搭束缚感，隐形贴边门襟强化极简未来感。",
+          image: "./assets/garments/fpa/08.webp",
+          colorName: "炭墨黑",
+          hex: "#29282C",
+          colorGroup: 0
+        }
+      ]
+    };
+  </script>
+  <script src="./assets/particles.js"></script>
+  <script src="./assets/report.js"></script>
+</body>
+</html>

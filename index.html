@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>360° 门店市调档案 · 上海万象城（闵行）</title>
+  <style>
+    :root {
+      --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-apple);
+      color: rgba(255, 255, 255, 0.96);
+      background: #0b0d12;
+      overflow-x: hidden;
+    }
+
+    /* ---------------- 场景即 UI：动态交叉淡入官网当季主图 ---------------- */
+    .stage-bg-stack {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: #0b0d12;
+      overflow: hidden;
+    }
+    .stage-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: brightness(0.72) saturate(1.08);
+    }
+    .stage-bg-layer.active {
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    /* 3D 球形粒子神经网络层（致敬小红书动效参考） */
+    #hub-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .stage-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(90% 70% at 50% 35%, rgba(12, 14, 20, 0.14) 0%, rgba(10, 12, 18, 0.56) 72%, rgba(8, 10, 15, 0.84) 100%),
+        linear-gradient(180deg, rgba(10, 12, 16, 0.34) 0%, rgba(10, 12, 16, 0.12) 45%, rgba(8, 10, 15, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* ---------------- 主布局容器 ---------------- */
+    .hub-shell {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) clamp(16px, 3.2vw, 40px) max(36px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(22px, 3vw, 34px);
+    }
+
+    /* ---------------- 顶部电影级信息条 + 参考图 1/2 玻璃小组件 ---------------- */
+    .hub-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto auto;
+      gap: 16px;
+      align-items: stretch;
+      animation: riseFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .title-glass {
+      background: rgba(20, 22, 28, 0.34);
+      backdrop-filter: blur(40px) saturate(190%);
+      -webkit-backdrop-filter: blur(40px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 30px;
+      box-shadow: var(--glass-highlight), 0 24px 60px rgba(0, 0, 0, 0.32);
+      padding: clamp(20px, 2.5vw, 28px) clamp(20px, 2.8vw, 32px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hub-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(255, 232, 190, 0.95);
+      animation: pulseOrb 2.6s ease-in-out infinite;
+    }
+    .hub-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+    }
+    .hub-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.55;
+    }
+
+    /* 参考图 1（5/5）同款：地点 + 透明透镜当地天气 双格玻璃方块组件 */
+    .env-widget {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(36px) saturate(195%);
+      -webkit-backdrop-filter: blur(36px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: var(--glass-highlight), 0 20px 50px rgba(0, 0, 0, 0.30);
+      min-width: 266px;
+    }
+    .env-tile {
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      min-height: 118px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* 上/左格：柔和磨砂 + 发光液态圆球（参考图 1 的 Moon 格） */
+    .env-tile.location-tile {
+      background: rgba(26, 28, 34, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .glow-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #ffffff 0%, rgba(255, 240, 232, 0.92) 55%, rgba(255, 224, 210, 0.35) 100%);
+      box-shadow: 0 0 22px rgba(255, 236, 220, 0.65), 0 0 0 8px rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #20242c;
+    }
+    .env-tile-main {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .env-tile-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    /* 右格：透明透镜视窗 + 超轻细温度大字（参考图 1 的 89°C Temp 格） */
+    .env-tile.weather-tile {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 18, 24, 0.24) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44);
+    }
+    .temp-display {
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.38);
+    }
+    .temp-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* 参考图 2（2/5）同款：巡店档案状态胶囊 */
+    .capsule-widget {
+      padding: 12px;
+      border-radius: 30px;
+      background: rgba(20, 22, 28, 0.42);
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: var(--glass-highlight), 0 20px 50px rgba(0, 0, 0, 0.30);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 210px;
+    }
+    .cap-dark-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 999px;
+      background: rgba(12, 14, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.84);
+      font-variant-numeric: tabular-nums;
+    }
+    .cap-icon-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .cap-stat {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      font-variant-numeric: tabular-nums;
+    }
+    .cap-stat small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+    .cap-switch-track {
+      height: 32px;
+      border-radius: 14px;
+      background: rgba(12, 14, 18, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .cap-switch-glow {
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255, 232, 236, 0.95), rgba(255, 212, 224, 0.82));
+      box-shadow: 0 0 18px rgba(255, 214, 226, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1c1e24;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .cap-switch-muted {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------------- 视觉绝对主角：参考图 3（4/5）三个圆形 Logo 药丸胶囊 ---------------- */
+    .pills-stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 320px));
+      justify-content: center;
+      gap: clamp(20px, 3vw, 38px);
+      align-items: stretch;
+      padding: 6px 0;
+    }
+
+    .brand-pill {
+      --mx: 50%;
+      --my: 20%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      padding: 14px 14px 26px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(24, 26, 33, 0.44) 48%,
+        rgba(16, 18, 24, 0.64) 100%
+      );
+      backdrop-filter: blur(42px) saturate(195%);
+      -webkit-backdrop-filter: blur(42px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        0 28px 72px rgba(0, 0, 0, 0.42);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+      overflow: hidden;
+      animation: pillRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .brand-pill:nth-child(1) { animation-delay: 0.08s; }
+    .brand-pill:nth-child(2) { animation-delay: 0.18s; }
+    .brand-pill:nth-child(3) { animation-delay: 0.28s; }
+
+    /* Apple Liquid Glass 指针追随折射光晕 */
+    .brand-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .brand-pill:hover::before {
+      opacity: 1;
+    }
+    .brand-pill:hover {
+      transform: translateY(-10px) scale(1.018);
+      border-color: rgba(255, 255, 255, 0.62);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+        0 38px 88px rgba(0, 0, 0, 0.56),
+        0 0 36px rgba(255, 255, 255, 0.14);
+    }
+    .brand-pill:active {
+      transform: translateY(-4px) scale(0.985);
+    }
+
+    /* 顶部正圆视窗：圆形内透出品牌官网主图 + 正中央官方 Logo */
+    .pill-circle-lens {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 2px 14px rgba(255, 255, 255, 0.34),
+        0 14px 32px rgba(0, 0, 0, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pill-circle-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.04);
+      filter: brightness(0.76) saturate(1.06);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+    .brand-pill:hover .pill-circle-photo {
+      transform: scale(1.12);
+      filter: brightness(0.64) saturate(1.14);
+    }
+    .pill-circle-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.28) 0%, rgba(12, 14, 20, 0.22) 56%, rgba(8, 10, 15, 0.52) 100%);
+      pointer-events: none;
+    }
+    /* 圆形内悬浮品牌 Logo */
+    .pill-logo-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      width: 82%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-pill:hover .pill-logo-center {
+      transform: scale(1.06);
+    }
+    .pill-logo-center img {
+      max-width: 100%;
+      max-height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .pill-logo-center img.invert-white {
+      filter: brightness(0) invert(1) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
+    }
+    .pill-logo-center img.logo-fpa {
+      max-height: 54px;
+    }
+    .pill-logo-center img.logo-blue {
+      max-height: 46px;
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+    }
+    .pill-logo-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.86);
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 圆形下方：品牌信息区（严格复刻图 3 下半截呼吸感排版） */
+    .pill-body {
+      width: 100%;
+      padding: 20px 18px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .pill-kicker {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.60);
+      text-transform: uppercase;
+    }
+    .pill-name {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .pill-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+      min-height: 38px;
+    }
+    /* 微型色仓光条 */
+    .pill-palette {
+      width: 72%;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      margin: 4px 0 6px;
+    }
+    .pill-stat-line {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    /* 底部深色 Apple 药丸行动按钮（复刻图 3 Apple Pay 按钮） */
+    .pill-cta {
+      width: 82%;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(14, 16, 22, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .brand-pill:hover .pill-cta {
+      background: rgba(255, 255, 255, 0.94);
+      color: #101218;
+    }
+    .pill-footnote {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    /* ---------------- 底部极简提示条 ---------------- */
+    .hub-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(16, 18, 24, 0.36);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* 页面跳转时的液态幕布动效 */
+    .curtain-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .curtain-transition.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes riseFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pillRise {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* ---------------- 全设备自适应 ---------------- */
+    @media (max-width: 1080px) {
+      .hub-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .title-glass {
+        grid-column: 1 / -1;
+      }
+      .pills-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .pill-name {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hub-shell {
+        padding: max(14px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+        gap: 18px;
+      }
+      .hub-top {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .env-widget {
+        min-width: 0;
+      }
+      .capsule-widget {
+        min-width: 0;
+      }
+      .pills-stage {
+        grid-template-columns: minmax(0, 310px);
+        gap: 20px;
+      }
+      .brand-pill {
+        padding: 12px 12px 24px;
+      }
+      .pill-name {
+        font-size: 25px;
+      }
+      .hub-foot {
+        border-radius: 20px;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 场景即 UI：随选中/悬停品牌切换当季官网电影主图 -->
+  <div class="stage-bg-stack" aria-hidden="true">
+    <img class="stage-bg-layer active" data-bg="fpa" src="./assets/heroes/fpa.jpg" alt="" />
+    <img class="stage-bg-layer" data-bg="undefeated" src="./assets/heroes/undefeated.jpg" alt="" />
+    <img class="stage-bg-layer" data-bg="blue" src="./assets/heroes/blue.jpg" alt="" />
+  </div>
+  <!-- 3D 球形粒子神经网络动效层 -->
+  <canvas id="hub-particles" aria-hidden="true"></canvas>
+  <div class="stage-scrim" aria-hidden="true"></div>
+  <div class="curtain-transition" id="curtain"></div>
+
+  <main class="hub-shell">
+    <!-- 顶栏：标题 + 参考图1（地点与透明透镜天气）+ 参考图2（状态胶囊） -->
+    <header class="hub-top">
+      <div class="title-glass">
+        <div class="hub-eyebrow">
+          <span class="live-dot"></span>
+          <span>360° RETAIL INTELLIGENCE · 品牌市调集合</span>
+        </div>
+        <h1 class="hub-title">上海万象城（闵行）冬季市调</h1>
+        <p class="hub-desc">点击任意品牌圆形视窗进入独立报告，浏览陈列实物还原、真实色仓与巡店原片。</p>
+      </div>
+
+      <!-- 图 1 同款：地点发光圆球 + 透明透镜当地天气 -->
+      <div class="env-widget" aria-label="巡店地点与当地天气">
+        <div class="env-tile location-tile">
+          <div class="glow-orb" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="env-tile-main">上海万象城</div>
+          <div class="env-tile-sub">闵行 · 吴中路 1599</div>
+        </div>
+        <div class="env-tile weather-tile">
+          <div class="temp-display">-3°~3°C</div>
+          <div class="temp-meta">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+            <span>晴转多云</span>
+          </div>
+          <div class="env-tile-sub">西北风 5 级 · 寒潮预警</div>
+        </div>
+      </div>
+
+      <!-- 图 2 同款：液态状态胶囊 -->
+      <div class="capsule-widget" aria-label="采集状态">
+        <div class="cap-dark-bar">
+          <span class="cap-icon-badge" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span>2026-12-26 周六</span>
+        </div>
+        <div class="cap-stat">
+          3 品牌 · 29 款实拍
+          <small>上海万象城 · 门店陈列实采</small>
+        </div>
+        <div class="cap-switch-track">
+          <span class="cap-switch-glow">AI 识款</span>
+          <span class="cap-switch-muted">360° 通用</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 核心主角：参考图 3（4/5）三个圆形 Logo 品牌药丸按钮 -->
+    <section class="pills-stage" aria-label="品牌市调入口">
+      <!-- 01 UNDEFEATED -->
+      <a class="brand-pill" href="./report-undefeated.html" data-brand="undefeated">
+        <div class="pill-circle-lens">
+          <img class="pill-circle-photo" src="./assets/heroes/undefeated.jpg" alt="UNDEFEATED 当季主视觉" />
+          <div class="pill-circle-ring"></div>
+          <div class="pill-logo-center">
+            <img class="invert-white" src="./assets/logos/undefeated.png" alt="UNDEFEATED Logo" />
+          </div>
+        </div>
+        <div class="pill-body">
+          <div class="pill-kicker">STREETWEAR · 01</div>
+          <h2 class="pill-name">UNDEFEATED</h2>
+          <div class="pill-meta">美式街头鼻祖 · 军事迷彩<br />上海万象城（闵行）· 12.26</div>
+          <div class="pill-palette" aria-hidden="true">
+            <span style="width:27.1%;background:#9DA498"></span>
+            <span style="width:26.1%;background:#847571"></span>
+            <span style="width:19.9%;background:#5D4E4F"></span>
+            <span style="width:16.1%;background:#28272A"></span>
+            <span style="width:10.9%;background:#D3D5D8"></span>
+          </div>
+          <div class="pill-stat-line">10 款实物图 · 含原片</div>
+          <span class="pill-cta">进入市调报告 →</span>
+          <span class="pill-footnote">Holiday 2026 · 军绿大地色仓</span>
+        </div>
+      </a>
+
+      <!-- 02 FPA -->
+      <a class="brand-pill" href="./report-fpa.html" data-brand="fpa">
+        <div class="pill-circle-lens">
+          <img class="pill-circle-photo" src="./assets/heroes/fpa.jpg" alt="FPA 当季主视觉" />
+          <div class="pill-circle-ring"></div>
+          <div class="pill-logo-center">
+            <img class="invert-white logo-fpa" src="./assets/logos/fpa.png" alt="FPA Logo" />
+            <span class="pill-logo-sub">FUTURE PATTERN ARCHIVE</span>
+          </div>
+        </div>
+        <div class="pill-body">
+          <div class="pill-kicker">TECHWEAR · 02</div>
+          <h2 class="pill-name">FPA</h2>
+          <div class="pill-meta">未来模式档案 · 高蓬轻量羽绒<br />上海万象城（闵行）· 12.26</div>
+          <div class="pill-palette" aria-hidden="true">
+            <span style="width:35.8%;background:#262427"></span>
+            <span style="width:22.0%;background:#4E444B"></span>
+            <span style="width:16.8%;background:#78656B"></span>
+            <span style="width:16.1%;background:#B4CBE4"></span>
+            <span style="width:9.4%;background:#95ACC7"></span>
+          </div>
+          <div class="pill-stat-line">8 款实物图 · 含原片</div>
+          <span class="pill-cta">进入市调报告 →</span>
+          <span class="pill-footnote">Winter 2026 · 暗黑酒紫 × 冰雾蓝</span>
+        </div>
+      </a>
+
+      <!-- 03 蓝岐 NOTHOMME BLUE -->
+      <a class="brand-pill" href="./report-blue.html" data-brand="blue">
+        <div class="pill-circle-lens">
+          <img class="pill-circle-photo" src="./assets/heroes/blue.jpg" alt="蓝岐当季主视觉" />
+          <div class="pill-circle-ring"></div>
+          <div class="pill-logo-center">
+            <img class="logo-blue" src="./assets/logos/blue.svg" alt="蓝岐 NOTHOMME BLUE Logo" />
+          </div>
+        </div>
+        <div class="pill-body">
+          <div class="pill-kicker">URBAN OUTDOOR · 03</div>
+          <h2 class="pill-name">蓝岐 Blue</h2>
+          <div class="pill-meta">城市轻户外 · 极简山系灰阶<br />上海万象城（闵行）· 12.26</div>
+          <div class="pill-palette" aria-hidden="true">
+            <span style="width:27.0%;background:#5E5F67"></span>
+            <span style="width:23.2%;background:#CDCED2"></span>
+            <span style="width:23.1%;background:#AEB0B2"></span>
+            <span style="width:16.3%;background:#88898C"></span>
+            <span style="width:10.5%;background:#3A3B40"></span>
+          </div>
+          <div class="pill-stat-line">11 款实物图 · 含原片</div>
+          <span class="pill-cta">进入市调报告 →</span>
+          <span class="pill-footnote">Winter 2026 · 五档极简灰阶矩阵</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="hub-foot">
+      <span>360° 门店视觉市调通用体系 · Apple Liquid Glass × 3D 粒子动效</span>
+      <span>支持手机 / 平板 / 桌面全设备自适应</span>
+    </footer>
+  </main>
+
+  <script src="./assets/particles.js"></script>
+  <script>
+    // 启动 3D 球形粒子神经网络
+    window.initParticleNetwork("hub-particles", {
+      radiusScale: 0.42,
+      opacity: 0.78,
+      centerYRatio: 0.48
+    });
+
+    // 悬停/聚焦品牌圆形药丸时，整页当季主图电影背景丝滑切换 + 指针液态高光追随
+    const bgLayers = Array.from(document.querySelectorAll(".stage-bg-layer"));
+    const pills = Array.from(document.querySelectorAll(".brand-pill"));
+    const curtain = document.getElementById("curtain");
+
+    function switchBg(brand) {
+      bgLayers.forEach((img) => img.classList.toggle("active", img.dataset.bg === brand));
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("mouseenter", () => switchBg(pill.dataset.brand));
+      pill.addEventListener("focus", () => switchBg(pill.dataset.brand));
+      pill.addEventListener("pointermove", (e) => {
+        const rect = pill.getBoundingClientRect();
+        pill.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        pill.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+      pill.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        const href = pill.getAttribute("href");
+        curtain.classList.add("active");
+        setTimeout(() => { window.location.href = href; }, 260);
+      });
+    });
+
+    // 浏览器后退时确保幕布恢复透明
+    window.addEventListener("pageshow", () => curtain.classList.remove("active"));
+  </script>
+</body>
+</html>
