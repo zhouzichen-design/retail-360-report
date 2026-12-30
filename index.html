@@ -65,8 +65,8 @@
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(88% 68% at 50% 42%, rgba(12, 14, 20, 0.10) 0%, rgba(10, 12, 18, 0.50) 72%, rgba(8, 10, 15, 0.80) 100%),
-        linear-gradient(180deg, rgba(10, 12, 16, 0.36) 0%, rgba(10, 12, 16, 0.08) 46%, rgba(8, 10, 15, 0.68) 100%);
+        radial-gradient(86% 66% at 50% 48%, rgba(12, 14, 20, 0.08) 0%, rgba(10, 12, 18, 0.48) 72%, rgba(8, 10, 15, 0.78) 100%),
+        linear-gradient(180deg, rgba(10, 12, 16, 0.34) 0%, rgba(10, 12, 16, 0.06) 46%, rgba(8, 10, 15, 0.62) 100%);
       pointer-events: none;
     }
 
@@ -80,10 +80,10 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(28px, 4.2vw, 48px);
+      gap: clamp(36px, 6vw, 68px);
     }
 
-    /* ---------------- 顶栏：极简无框主标题 + 参考图 1 地点天气玻璃组件 ---------------- */
+    /* ---------------- 顶栏：极简无框主标题 + 地点天气玻璃窗 ---------------- */
     .hub-top {
       display: flex;
       align-items: center;
@@ -92,9 +92,7 @@
       animation: riseFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .title-block {
-      min-width: 0;
-    }
+    .title-block { min-width: 0; }
     .hub-date {
       display: inline-flex;
       align-items: center;
@@ -123,7 +121,7 @@
       text-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
     }
 
-    /* 参考图 1（5/5）同款：地点发光圆球 + 透明透镜当地天气 */
+    /* 参考图 1 同款：地点发光圆球 + 透明透镜当地天气 */
     .env-widget {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -192,192 +190,134 @@
       white-space: nowrap;
     }
 
-    /* ---------------- 视觉绝对主角：参考图 3（4/5）三个纯净圆形 Logo 药丸 ---------------- */
-    .pills-stage {
+    /* ---------------- 视觉绝对主角：三个纯净正圆 Logo 玻璃视窗 ---------------- */
+    .orbs-stage {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 300px));
+      grid-template-columns: repeat(3, minmax(0, 286px));
       justify-content: center;
-      gap: clamp(22px, 3.6vw, 48px);
-      align-items: stretch;
-    }
-
-    .brand-pill {
-      --mx: 50%;
-      --my: 20%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      text-decoration: none;
-      color: #fff;
-      padding: 13px 13px 26px;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(24, 26, 33, 0.42) 48%,
-        rgba(14, 16, 22, 0.66) 100%
-      );
-      backdrop-filter: blur(42px) saturate(195%);
-      -webkit-backdrop-filter: blur(42px) saturate(195%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-        0 28px 72px rgba(0, 0, 0, 0.44);
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
-      overflow: hidden;
-      animation: pillRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .brand-pill:nth-child(1) { animation-delay: 0.06s; }
-    .brand-pill:nth-child(2) { animation-delay: 0.16s; }
-    .brand-pill:nth-child(3) { animation-delay: 0.26s; }
-
-    .brand-pill::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-    .brand-pill:hover::before { opacity: 1; }
-    .brand-pill:hover {
-      transform: translateY(-10px) scale(1.02);
-      border-color: rgba(255, 255, 255, 0.62);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-        0 38px 88px rgba(0, 0, 0, 0.56),
-        0 0 36px rgba(255, 255, 255, 0.14);
+      gap: clamp(26px, 4.5vw, 60px);
+      padding: 8px 0;
     }
 
-    /* 正圆镜窗：品牌官网主图 + 正中纯白 Logo */
-    .pill-circle-lens {
+    .brand-orb {
+      --mx: 50%;
+      --my: 30%;
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 2px 14px rgba(255, 255, 255, 0.34), 0 14px 32px rgba(0, 0, 0, 0.34);
+      padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(36px) saturate(195%);
+      -webkit-backdrop-filter: blur(36px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        0 28px 72px rgba(0, 0, 0, 0.46);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+      animation: orbRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
     }
-    .pill-circle-photo {
+    .brand-orb:nth-child(1) { animation-delay: 0.06s; }
+    .brand-orb:nth-child(2) { animation-delay: 0.16s; }
+    .brand-orb:nth-child(3) { animation-delay: 0.26s; }
+
+    /* 液态玻璃折射光晕 */
+    .brand-orb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.30), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .brand-orb:hover::before { opacity: 1; }
+    .brand-orb:hover {
+      transform: translateY(-10px) scale(1.045);
+      border-color: rgba(255, 255, 255, 0.68);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+        0 38px 92px rgba(0, 0, 0, 0.58),
+        0 0 42px rgba(255, 255, 255, 0.18);
+    }
+    .brand-orb:active {
+      transform: translateY(-3px) scale(0.98);
+    }
+
+    .orb-lens {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      transform: scale(1.04);
-      filter: brightness(0.76) saturate(1.06);
+      transform: scale(1.05);
+      filter: brightness(0.74) saturate(1.06);
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
     }
-    .brand-pill:hover .pill-circle-photo {
-      transform: scale(1.12);
-      filter: brightness(0.62) saturate(1.14);
+    .brand-orb:hover .orb-photo {
+      transform: scale(1.14);
+      filter: brightness(0.60) saturate(1.14);
     }
-    .pill-circle-ring {
+
+    .orb-ring {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.26) 0%, rgba(12, 14, 20, 0.20) 56%, rgba(8, 10, 15, 0.50) 100%);
+      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.28) 0%, rgba(12, 14, 20, 0.22) 56%, rgba(8, 10, 15, 0.52) 100%);
       pointer-events: none;
     }
-    .pill-logo-center {
+
+    .orb-logo {
       position: relative;
       z-index: 2;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 16px;
-      width: 82%;
+      width: 78%;
+      padding: 12px;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .brand-pill:hover .pill-logo-center { transform: scale(1.06); }
-    .pill-logo-center img {
+    .brand-orb:hover .orb-logo {
+      transform: scale(1.08);
+    }
+    .orb-logo img {
       max-width: 100%;
-      max-height: 42px;
+      max-height: 46px;
       width: auto;
       object-fit: contain;
       display: block;
     }
-    .pill-logo-center img.invert-white {
+    .orb-logo img.invert-white {
       filter: brightness(0) invert(1) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
     }
-    .pill-logo-center img.logo-fpa { max-height: 52px; }
-    .pill-logo-center img.logo-blue {
-      max-height: 44px;
+    .orb-logo img.logo-fpa {
+      max-height: 58px;
+    }
+    .orb-logo img.logo-blue {
+      max-height: 48px;
       filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
-    }
-
-    /* 正圆下方：精简至 4 层黄金视觉层级 */
-    .pill-body {
-      width: 100%;
-      padding: 22px 18px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      flex: 1;
-    }
-    .pill-kicker {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      color: rgba(255, 255, 255, 0.52);
-      text-transform: uppercase;
-    }
-    .pill-name {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: #fff;
-    }
-    .pill-sub {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.72);
-      font-variant-numeric: tabular-nums;
-    }
-    .pill-palette {
-      width: 66%;
-      height: 5px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      margin: 6px 0 12px;
-    }
-    .pill-cta {
-      width: 78%;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: rgba(12, 14, 20, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    .brand-pill:hover .pill-cta {
-      background: rgba(255, 255, 255, 0.94);
-      color: #101218;
     }
 
     .curtain-transition {
@@ -400,8 +340,8 @@
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes pillRise {
-      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    @keyframes orbRise {
+      from { opacity: 0; transform: translateY(26px) scale(0.92); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -412,32 +352,29 @@
         align-items: flex-start;
         gap: 18px;
       }
-      .pills-stage {
+      .orbs-stage {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+        gap: 20px;
       }
-      .pill-name { font-size: 21px; }
     }
 
     @media (max-width: 720px) {
       .hub-shell {
         padding: max(20px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
         justify-content: flex-start;
-        gap: 24px;
+        gap: 26px;
       }
-      .env-widget {
-        width: 100%;
-      }
+      .env-widget { width: 100%; }
       .env-tile {
         min-width: 0;
         min-height: 84px;
         padding: 12px 10px;
       }
-      .pills-stage {
-        grid-template-columns: minmax(0, 296px);
-        gap: 22px;
+      .orbs-stage {
+        grid-template-columns: minmax(0, 236px);
+        gap: 24px;
       }
-      .pill-name { font-size: 25px; }
+      .brand-orb { padding: 10px; }
     }
   </style>
 </head>
@@ -461,7 +398,6 @@
         <h1 class="hub-title">360° 品牌市调</h1>
       </div>
 
-      <!-- 图 1 同款：地点发光圆球 + 透明透镜当地天气 -->
       <div class="env-widget" aria-label="巡店地点与当地天气">
         <div class="env-tile location-tile">
           <div class="glow-orb" aria-hidden="true">
@@ -478,73 +414,34 @@
       </div>
     </header>
 
-    <section class="pills-stage" aria-label="品牌市调入口">
-      <a class="brand-pill" href="./report-undefeated.html" data-brand="undefeated">
-        <div class="pill-circle-lens">
-          <img class="pill-circle-photo" src="./assets/heroes/undefeated.jpg" alt="UNDEFEATED" />
-          <div class="pill-circle-ring"></div>
-          <div class="pill-logo-center">
-            <img class="invert-white" src="./assets/logos/undefeated.png" alt="UNDEFEATED Logo" />
+    <section class="orbs-stage" aria-label="品牌市调入口">
+      <a class="brand-orb" href="./report-undefeated.html" data-brand="undefeated" aria-label="进入 UNDEFEATED 市调报告">
+        <div class="orb-lens">
+          <img class="orb-photo" src="./assets/heroes/undefeated.jpg" alt="" />
+          <div class="orb-ring"></div>
+          <div class="orb-logo">
+            <img class="invert-white" src="./assets/logos/undefeated.png" alt="UNDEFEATED" />
           </div>
-        </div>
-        <div class="pill-body">
-          <div class="pill-kicker">STREETWEAR</div>
-          <h2 class="pill-name">UNDEFEATED</h2>
-          <div class="pill-sub">美式街头 · 10 款</div>
-          <div class="pill-palette" aria-hidden="true">
-            <span style="width:27.1%;background:#9DA498"></span>
-            <span style="width:26.1%;background:#847571"></span>
-            <span style="width:19.9%;background:#5D4E4F"></span>
-            <span style="width:16.1%;background:#28272A"></span>
-            <span style="width:10.9%;background:#D3D5D8"></span>
-          </div>
-          <span class="pill-cta">查看报告 →</span>
         </div>
       </a>
 
-      <a class="brand-pill" href="./report-fpa.html" data-brand="fpa">
-        <div class="pill-circle-lens">
-          <img class="pill-circle-photo" src="./assets/heroes/fpa.jpg" alt="FPA" />
-          <div class="pill-circle-ring"></div>
-          <div class="pill-logo-center">
-            <img class="invert-white logo-fpa" src="./assets/logos/fpa.png" alt="FPA Logo" />
+      <a class="brand-orb" href="./report-fpa.html" data-brand="fpa" aria-label="进入 FPA 市调报告">
+        <div class="orb-lens">
+          <img class="orb-photo" src="./assets/heroes/fpa.jpg" alt="" />
+          <div class="orb-ring"></div>
+          <div class="orb-logo">
+            <img class="invert-white logo-fpa" src="./assets/logos/fpa.png" alt="FPA" />
           </div>
-        </div>
-        <div class="pill-body">
-          <div class="pill-kicker">TECHWEAR</div>
-          <h2 class="pill-name">FPA</h2>
-          <div class="pill-sub">先锋机能 · 8 款</div>
-          <div class="pill-palette" aria-hidden="true">
-            <span style="width:35.8%;background:#262427"></span>
-            <span style="width:22.0%;background:#4E444B"></span>
-            <span style="width:16.8%;background:#78656B"></span>
-            <span style="width:16.1%;background:#B4CBE4"></span>
-            <span style="width:9.4%;background:#95ACC7"></span>
-          </div>
-          <span class="pill-cta">查看报告 →</span>
         </div>
       </a>
 
-      <a class="brand-pill" href="./report-blue.html" data-brand="blue">
-        <div class="pill-circle-lens">
-          <img class="pill-circle-photo" src="./assets/heroes/blue.jpg" alt="蓝岐 NOTHOMME BLUE" />
-          <div class="pill-circle-ring"></div>
-          <div class="pill-logo-center">
-            <img class="logo-blue" src="./assets/logos/blue.svg" alt="蓝岐 Logo" />
+      <a class="brand-orb" href="./report-blue.html" data-brand="blue" aria-label="进入蓝岐 NOTHOMME BLUE 市调报告">
+        <div class="orb-lens">
+          <img class="orb-photo" src="./assets/heroes/blue.jpg" alt="" />
+          <div class="orb-ring"></div>
+          <div class="orb-logo">
+            <img class="logo-blue" src="./assets/logos/blue.svg" alt="蓝岐 NOTHOMME BLUE" />
           </div>
-        </div>
-        <div class="pill-body">
-          <div class="pill-kicker">URBAN OUTDOOR</div>
-          <h2 class="pill-name">蓝岐 Blue</h2>
-          <div class="pill-sub">城市山系 · 11 款</div>
-          <div class="pill-palette" aria-hidden="true">
-            <span style="width:27.0%;background:#5E5F67"></span>
-            <span style="width:23.2%;background:#CDCED2"></span>
-            <span style="width:23.1%;background:#AEB0B2"></span>
-            <span style="width:16.3%;background:#88898C"></span>
-            <span style="width:10.5%;background:#3A3B40"></span>
-          </div>
-          <span class="pill-cta">查看报告 →</span>
         </div>
       </a>
     </section>
@@ -554,30 +451,30 @@
   <script>
     window.initParticleNetwork("hub-particles", {
       radiusScale: 0.44,
-      opacity: 0.78,
-      centerYRatio: 0.50
+      opacity: 0.80,
+      centerYRatio: 0.52
     });
 
     const bgLayers = Array.from(document.querySelectorAll(".stage-bg-layer"));
-    const pills = Array.from(document.querySelectorAll(".brand-pill"));
+    const orbs = Array.from(document.querySelectorAll(".brand-orb"));
     const curtain = document.getElementById("curtain");
 
     function switchBg(brand) {
       bgLayers.forEach((img) => img.classList.toggle("active", img.dataset.bg === brand));
     }
 
-    pills.forEach((pill) => {
-      pill.addEventListener("mouseenter", () => switchBg(pill.dataset.brand));
-      pill.addEventListener("focus", () => switchBg(pill.dataset.brand));
-      pill.addEventListener("pointermove", (e) => {
-        const rect = pill.getBoundingClientRect();
-        pill.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        pill.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    orbs.forEach((orb) => {
+      orb.addEventListener("mouseenter", () => switchBg(orb.dataset.brand));
+      orb.addEventListener("focus", () => switchBg(orb.dataset.brand));
+      orb.addEventListener("pointermove", (e) => {
+        const rect = orb.getBoundingClientRect();
+        orb.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        orb.style.setProperty("--my", `${e.clientY - rect.top}px`);
       });
-      pill.addEventListener("click", (e) => {
+      orb.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        const href = pill.getAttribute("href");
+        const href = orb.getAttribute("href");
         curtain.classList.add("active");
         setTimeout(() => { window.location.href = href; }, 240);
       });
