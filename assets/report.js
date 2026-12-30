@@ -113,7 +113,8 @@
                 </button>
               </div>
               <div class="stage-title-block">
-                <h1>${data.brand.displayName}</h1>
+                <img src="${data.logo.src}" alt="${data.brand.name}" class="stage-brand-logo ${logoImgClass}" />
+                ${data.logo.subText ? `<span class="stage-brand-sub">${data.logo.subText}</span>` : ""}
               </div>
             </div>
           </div>

@@ -298,14 +298,34 @@ body {
   justify-content: center;
 }
 
-.stage-title-block h1 {
-  margin: 0;
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: #fff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+.stage-title-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stage-brand-logo {
+  height: clamp(26px, 3.4vw, 38px);
+  width: auto;
+  max-width: min(76%, 280px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.48));
+}
+
+.stage-brand-logo.invert-white {
+  filter: brightness(0) invert(1) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.52));
+}
+
+.stage-brand-sub {
+  font-size: clamp(10px, 1.1vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.88);
+  text-transform: uppercase;
+  border-left: 1px solid rgba(255, 255, 255, 0.34);
+  padding-left: 12px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 /* 地点 × 当地天气 × 日期：清爽二格玻璃组件（参考图 1） */
@@ -933,7 +953,8 @@ body {
   .palette-panel,
   .garments-panel { padding: 16px; }
   .hero-stage-frame { aspect-ratio: 4 / 3; border-radius: 18px; }
-  .stage-title-block h1 { font-size: 25px; }
+  .stage-brand-logo { height: 26px; max-width: 74%; }
+  .stage-brand-sub { font-size: 9.5px; letter-spacing: 0.12em; padding-left: 9px; }
   .context-capsule { grid-template-columns: 1fr; gap: 8px; }
   .ctx-tile { padding: 12px 14px; }
   .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
